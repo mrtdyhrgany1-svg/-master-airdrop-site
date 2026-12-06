@@ -1,167 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MASTER AIRDROP — discover crypto airdrops, Web3 projects, practical guides and community updates.">
-  <meta name="theme-color" content="#071426">
-  <title>MASTER AIRDROP | Discover. Participate. Earn.</title>
-  <style>
-    :root{--bg:#071426;--panel:#0d2038;--panel2:#102944;--line:rgba(173,205,238,.14);--text:#eef5ff;--muted:#9bb0c9;--blue:#55a6ff;--cyan:#73d5ee;--white:#fff;--max:1160px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,rgba(36,111,190,.22),transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
-    a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.11em;font-size:15px}
-    .logo{width:37px;height:37px;border:1px solid rgba(115,213,238,.5);border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#153f68,#0b1c31);color:var(--cyan);font-weight:900;box-shadow:0 0 25px rgba(85,166,255,.13)}
-    .navlinks{display:flex;gap:28px;color:var(--muted);font-size:13px;font-weight:650}.navlinks a:hover{color:var(--white)}
-    .navcta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;border-radius:10px;background:var(--blue);color:#061426;font-weight:800;font-size:13px;border:1px solid transparent;transition:.2s}
-    .navcta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-    .btn.secondary{background:transparent;color:var(--text);border-color:var(--line)}
-    .hero{padding:94px 0 76px;display:grid;grid-template-columns:1.12fr .88fr;gap:60px;align-items:center}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-    .dot{width:7px;height:7px;border-radius:50%;background:#61d6ae;box-shadow:0 0 12px #61d6ae}
-    h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-.055em;margin:19px 0 20px;max-width:720px}
-    h1 span{background:linear-gradient(90deg,#fff,#73caff);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .lead{max-width:590px;color:var(--muted);font-size:17px;margin:0 0 28px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap}
-    .hero-card{position:relative;padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(18,49,80,.92),rgba(9,26,46,.92));box-shadow:0 25px 80px rgba(0,0,0,.24);overflow:hidden}
-    .hero-card:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(68,158,255,.13);filter:blur(40px);right:-70px;top:-90px}
-    .card-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-    .status{color:#8ce5c5;background:rgba(70,190,145,.1);border:1px solid rgba(100,220,170,.2);padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800}
-    .orbit{height:210px;display:grid;place-items:center;position:relative;margin:10px 0}
-    .ring{position:absolute;border:1px solid rgba(115,213,238,.18);border-radius:50%;width:190px;height:190px}
-    .ring.r2{width:145px;height:145px;border-color:rgba(85,166,255,.3)}
-    .core{width:92px;height:92px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#2c79ba,#12385d);border:1px solid rgba(150,220,255,.55);font-size:27px;font-weight:900;box-shadow:0 0 55px rgba(75,170,255,.3);z-index:1}
-    .orbit-label{position:absolute;font-size:10px;color:#c3d6e9;background:#102b48;border:1px solid var(--line);padding:7px 10px;border-radius:8px}
-    .ol1{top:18px;left:2px}.ol2{right:0;top:75px}.ol3{bottom:12px;left:18px}
-    .hero-foot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:17px;color:var(--muted);font-size:11px}
-    section{padding:62px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:25px}
-    .kicker{color:var(--cyan);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:850}
-    h2{font-size:clamp(27px,3vw,39px);line-height:1.15;letter-spacing:-.035em;margin:8px 0 0}
-    .sub{color:var(--muted);max-width:510px;font-size:14px;margin:0}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .project{padding:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(15,38,64,.94),rgba(9,26,46,.94));min-height:220px;display:flex;flex-direction:column}
-    .project-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .project-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#173b60;border:1px solid rgba(130,190,240,.2);font-weight:900;color:#b9e3ff}
-    .tag{font-size:10px;color:var(--cyan);background:rgba(85,166,255,.09);padding:5px 8px;border-radius:20px}
-    .project h3{margin:17px 0 5px;font-size:18px}.project p{color:var(--muted);font-size:13px;margin:0 0 18px}
-    .project .link{margin-top:auto;color:#8bc9ff;font-size:12px;font-weight:800}
-    .searchbar{width:min(310px,100%);background:#0b1e34;border:1px solid var(--line);padding:11px 13px;border-radius:10px;color:var(--text);outline:none}
-    .searchbar:focus{border-color:var(--blue)}
-    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .feature{padding:22px 20px;border-left:2px solid #377fba;background:rgba(14,36,60,.55);border-radius:0 13px 13px 0}
-    .feature .num{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.1em}.feature h3{font-size:16px;margin:8px 0}.feature p{color:var(--muted);font-size:13px;margin:0}
-    .community{padding:34px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(110deg,#102d4b,#0b1e34);display:flex;justify-content:space-between;align-items:center;gap:24px}
-    .community p{margin:8px 0 0;color:var(--muted);font-size:14px}
-    footer{border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:12px}
-    .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.social{display:flex;gap:18px}.social a:hover{color:var(--white)}
-    .disclaimer{max-width:760px;margin-top:16px;color:#7188a3;font-size:11px}
-    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:34px;padding-top:68px}.hero-card{max-width:560px}.grid,.feature-grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:14px}}
-    @media(max-width:620px){.wrap{width:min(100% - 30px,var(--max))}.nav{height:68px}.navlinks{display:none}.navcta{padding:9px 12px;font-size:11px}.hero{padding:58px 0 42px}.lead{font-size:15px}.section-head{align-items:flex-start;flex-direction:column}.grid,.feature-grid{grid-template-columns:1fr}.community{align-items:flex-start;flex-direction:column;padding:25px}.hero-foot{font-size:10px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="MASTER AIRDROP — Discover early-stage Web3 opportunities, verified campaign guides and crypto community updates.">
+<title>MASTER AIRDROP — Web3 Opportunities, Engineered.</title>
+<style>
+:root{--bg:#070b14;--panel:#0d1422;--panel2:#101b2d;--line:rgba(154,183,224,.15);--text:#f4f7fc;--muted:#91a1b8;--blue:#4b8cff;--cyan:#51e0e0;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 75% 8%,rgba(34,103,206,.20),transparent 38%),radial-gradient(ellipse at 5% 45%,rgba(30,199,206,.08),transparent 32%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+header{height:82px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:rgba(7,11,20,.78);backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.11em;font-size:14px}.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#06101d;font-weight:950;box-shadow:0 0 26px #367fe755}.links{display:flex;gap:30px;color:#b5c2d4;font-size:13px}.links a:hover{color:white}.navcta,.btn{border:1px solid rgba(89,157,255,.45);background:linear-gradient(135deg,#2868d6,#1c9db1);color:white;padding:12px 18px;border-radius:9px;font-weight:750;font-size:12px;letter-spacing:.04em;display:inline-flex;align-items:center;gap:9px;box-shadow:0 8px 28px #1c74c533;transition:.25s}.navcta:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 12px 34px #1c74c566}
+.hero{padding:105px 0 85px;position:relative}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:65px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#8eb8ff;border:1px solid #3976c74a;background:#13274680;border-radius:99px;padding:8px 13px;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.pulse{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan);animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px var(--cyan)}}
+h1{font-size:clamp(43px,6.3vw,78px);line-height:.99;letter-spacing:-.065em;margin:24px 0 22px;font-weight:850;max-width:760px}h1 span{background:linear-gradient(100deg,#fff 5%,#8ab8ff 48%,#55e1df 100%);background-clip:text;color:transparent}.lead{color:var(--muted);font-size:16px;line-height:1.85;max-width:570px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn.secondary{background:transparent;border-color:var(--line);box-shadow:none;color:#d9e5f7}.micro{font-size:11px;color:#70819a;margin-top:23px}
+.visual{height:440px;position:relative;display:grid;place-items:center}.orbit{width:330px;height:330px;border:1px solid #5b9cff55;border-radius:50%;position:absolute;animation:spin 24s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #54dce344;border-radius:50%;inset:28px}.orbit:after{inset:70px;border-color:#5b9cff33}@keyframes spin{to{transform:rotate(360deg)}}.core{width:190px;height:190px;border-radius:36px;transform:rotate(45deg);background:linear-gradient(145deg,#193c70,#0d182a 65%);border:1px solid #67a8ff77;box-shadow:0 0 90px #277de644,inset 0 0 45px #4baaff22;display:grid;place-items:center;animation:float 5s ease-in-out infinite}.core b{transform:rotate(-45deg);font-size:53px;letter-spacing:-.1em;background:linear-gradient(130deg,#fff,#63dfe4);background-clip:text;color:transparent}@keyframes float{50%{translate:0 -12px}}.node{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 22px var(--cyan)}.n1{top:45px;left:45%}.n2{right:4%;top:48%}.n3{bottom:42px;left:18%}.float-card{position:absolute;background:#0d1728dd;border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:12px;padding:13px 16px;box-shadow:0 16px 45px #0005}.float-card strong{display:block;font-size:12px}.float-card small{color:var(--muted);font-size:10px}.fc1{top:48px;right:0}.fc2{bottom:42px;right:4%}
+.ticker{border-block:1px solid var(--line);background:#0b1220;overflow:hidden;padding:15px 0}.ticker-track{display:flex;width:max-content;gap:42px;animation:marquee 32s linear infinite;color:#8ea4c3;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.ticker-track span:before{content:"✦";color:var(--cyan);margin-right:42px}@keyframes marquee{to{transform:translateX(-50%)}}
+section{padding:88px 0}.section-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}.kicker{color:var(--cyan);font-size:10px;font-weight:850;letter-spacing:.2em;text-transform:uppercase}.section-top h2{font-size:clamp(29px,4vw,43px);letter-spacing:-.045em;margin:10px 0 0}.section-top p{color:var(--muted);max-width:400px;line-height:1.7;font-size:13px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(150deg,#111d30,#0b1220);border:1px solid var(--line);border-radius:15px;padding:24px;min-height:235px;position:relative;overflow:hidden;transition:.3s}.card:after{content:"";position:absolute;width:170px;height:170px;right:-95px;top:-95px;background:#398aff22;filter:blur(20px);border-radius:50%}.card:hover{transform:translateY(-6px);border-color:#5b9cff77;box-shadow:0 18px 45px #0004}.card-head{display:flex;justify-content:space-between;align-items:center}.symbol{width:43px;height:43px;border-radius:12px;background:#17345a;color:#8cc2ff;display:grid;place-items:center;font-weight:900}.tag{font-size:9px;color:#75d8d6;border:1px solid #4cd7d344;padding:6px 9px;border-radius:50px;text-transform:uppercase;letter-spacing:.12em}.card h3{font-size:19px;margin:22px 0 8px}.card p{color:var(--muted);font-size:12px;line-height:1.7;min-height:42px}.card a{display:inline-block;margin-top:14px;color:#8dbbff;font-size:11px;font-weight:800}.card a:hover{color:white}
+.feature{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center;background:linear-gradient(120deg,#0d1728,#101e32);border:1px solid var(--line);border-radius:18px;padding:40px}.feature h2{font-size:35px;letter-spacing:-.05em;margin:12px 0}.feature p{color:var(--muted);line-height:1.8;font-size:13px}.steps{display:grid;grid-template-columns:1fr 1fr;gap:13px}.step{padding:17px;border:1px solid var(--line);border-radius:11px;background:#0a1220}.step b{font-size:12px}.step p{font-size:11px;margin:7px 0 0}.num{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.12em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;background:#0c1422;margin-top:35px}.stat{text-align:center;padding:24px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{font-size:22px;letter-spacing:-.04em}.stat span{display:block;color:var(--muted);font-size:10px;margin-top:7px;letter-spacing:.1em;text-transform:uppercase}
+.community{padding:65px 35px;text-align:center;border:1px solid #428dce44;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#1d4d7b55,transparent 65%),#0c1525}.community h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.05em;margin:10px 0}.community p{color:var(--muted);font-size:13px;line-height:1.7;max-width:560px;margin:0 auto 25px}
+footer{padding:30px 0 38px;border-top:1px solid var(--line);color:#71829a;font-size:10px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.footlinks{display:flex;gap:18px}.foot a:hover{color:white}.disclaimer{max-width:700px;line-height:1.7;margin-top:18px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
+@media(max-width:850px){.hero-grid,.feature{grid-template-columns:1fr}.hero{padding:75px 0 50px}.visual{height:350px}.cards{grid-template-columns:1fr 1fr}.links{gap:15px}.hero-grid{gap:10px}}
+@media(max-width:600px){.wrap{width:min(100% - 30px,var(--max))}header{height:70px}.links{display:none}.navcta{padding:10px 12px;font-size:10px}.brand{font-size:12px}.hero{padding-top:62px}h1{font-size:49px}.lead{font-size:14px}.visual{height:310px}.orbit{width:255px;height:255px}.core{width:145px;height:145px}.core b{font-size:42px}.fc1{right:-2px;top:20px}.fc2{right:0;bottom:15px}.cards{grid-template-columns:1fr}.section-top{display:block}.section-top p{margin-top:13px}.feature{padding:25px;gap:20px}.steps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border:0}.foot{display:block}.footlinks{margin-top:15px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <header class="wrap nav">
-    <a class="brand" href="#home" aria-label="MASTER AIRDROP home"><span class="logo">M</span><span>MASTER AIRDROP</span></a>
-    <nav class="navlinks" aria-label="Main navigation">
-      <a href="#airdrops">Airdrops</a><a href="#guides">Guides</a><a href="#about">About</a><a href="#community">Community</a>
-    </nav>
-    <a class="navcta" href="https://t.me/MasterAirdropLab" target="_blank" rel="noopener">Join Telegram ↗</a>
-  </header>
-
-  <main>
-    <section class="wrap hero" id="home">
-      <div>
-        <div class="eyebrow"><span class="dot"></span> Independent Web3 community</div>
-        <h1>Discover. <span>Participate.</span> Earn.</h1>
-        <p class="lead">Your hub for crypto airdrops, early-stage Web3 projects and practical guides. Find opportunities, understand the steps and stay informed.</p>
-        <div class="actions">
-          <a class="btn" href="#airdrops">Explore Airdrops ↗</a>
-          <a class="btn secondary" href="https://x.com/MasterDropLab" target="_blank" rel="noopener">Follow on X</a>
-        </div>
-      </div>
-      <div class="hero-card" aria-label="MASTER AIRDROP overview graphic">
-        <div class="card-top"><span>Web3 opportunity hub</span><span class="status">COMMUNITY</span></div>
-        <div class="orbit">
-          <div class="ring"></div><div class="ring r2"></div><div class="core">MA</div>
-          <span class="orbit-label ol1">AIRDROPS</span><span class="orbit-label ol2">WEB3</span><span class="orbit-label ol3">GUIDES</span>
-        </div>
-        <div class="hero-foot"><span>Research-led discovery</span><span>Community-powered</span></div>
-      </div>
-    </section>
-
-    <section class="wrap" id="airdrops">
-      <div class="section-head">
-        <div><div class="kicker">Opportunities</div><h2>Featured Airdrops</h2></div>
-        <input id="projectSearch" class="searchbar" type="search" placeholder="Search projects..." aria-label="Search projects">
-      </div>
-      <div class="grid" id="projectGrid">
-        <article class="project" data-search="syqora web3 messenger season 1 points">
-          <div class="project-head"><div class="project-mark">S</div><span class="tag">Season 1</span></div>
-          <h3>Syqora</h3>
-          <p>Explore the Syqora campaign, complete available quests and track your points.</p>
-          <a class="link" href="https://airdrop.syqora.app/register?ref=xIhW-PBb3NCU" target="_blank" rel="noopener">Visit campaign ↗</a>
-        </article>
-        <article class="project" data-search="sweep finance chaingpt buzzdrop">
-          <div class="project-head"><div class="project-mark">SW</div><span class="tag">Buzzdrop</span></div>
-          <h3>Sweep Finance</h3>
-          <p>Find the Sweep Finance campaign on ChainGPT Pad and review its participation tasks.</p>
-          <a class="link" href="https://pad.chaingpt.org?ref=F7BD6BD0" target="_blank" rel="noopener">Open ChainGPT Pad ↗</a>
-        </article>
-        <article class="project" data-search="new projects coming soon">
-          <div class="project-head"><div class="project-mark">+</div><span class="tag">Coming soon</span></div>
-          <h3>More opportunities</h3>
-          <p>New projects and campaign guides will be added here as they are reviewed.</p>
-          <a class="link" href="https://t.me/MasterAirdropLab" target="_blank" rel="noopener">Follow updates ↗</a>
-        </article>
-      </div>
-      <p id="noResults" style="display:none;color:var(--muted);font-size:13px">No matching projects found.</p>
-    </section>
-
-    <section class="wrap" id="guides">
-      <div class="section-head"><div><div class="kicker">Learn the process</div><h2>Guides & Updates</h2></div><p class="sub">Clear instructions help you understand each campaign before taking part.</p></div>
-      <div class="feature-grid">
-        <article class="feature"><div class="num">01 / START</div><h3>Getting started</h3><p>Learn how to review a project, create an account and understand its requirements.</p></article>
-        <article class="feature"><div class="num">02 / PARTICIPATE</div><h3>Task walkthroughs</h3><p>Follow practical steps for quests, social tasks, wallet connections and points.</p></article>
-        <article class="feature"><div class="num">03 / STAY SAFE</div><h3>Security basics</h3><p>Protect your wallet, avoid suspicious fees and never share your recovery phrase.</p></article>
-      </div>
-    </section>
-
-    <section class="wrap" id="about">
-      <div class="section-head"><div><div class="kicker">Who we are</div><h2>About MASTER AIRDROP</h2></div></div>
-      <p class="sub" style="max-width:760px;font-size:15px">MASTER AIRDROP shares updates about airdrops, early-stage projects and the wider Web3 ecosystem. Our goal is to make campaign information easier to understand and help the community explore opportunities with greater awareness.</p>
-    </section>
-
-    <section class="wrap" id="community">
-      <div class="community">
-        <div><div class="kicker">Stay connected</div><h2>Be part of the community.</h2><p>Get announcements on Telegram and follow our latest updates on X.</p></div>
-        <div class="actions"><a class="btn" href="https://t.me/MasterAirdropLab" target="_blank" rel="noopener">Telegram Channel ↗</a><a class="btn secondary" href="https://x.com/MasterDropLab" target="_blank" rel="noopener">Follow on X ↗</a></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <div class="footer-row"><strong style="color:#eaf4ff;letter-spacing:.1em">MASTER AIRDROP</strong><div class="social"><a href="https://t.me/MasterAirdropLab" target="_blank" rel="noopener">Telegram</a><a href="https://t.me/MasterAirdropChat" target="_blank" rel="noopener">Community</a><a href="https://x.com/MasterDropLab" target="_blank" rel="noopener">X / Twitter</a></div></div>
-      <p class="disclaimer">Disclaimer: MASTER AIRDROP shares informational content only. Airdrop participation, eligibility, token distribution and token value are determined by each project and are not guaranteed. Always verify official links and never share your wallet recovery phrase.</p>
-      <p style="margin:18px 0 0">© <span id="year"></span> MASTER AIRDROP. All rights reserved.</p>
-    </div>
-  </footer>
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const search = document.getElementById('projectSearch');
-    const cards = [...document.querySelectorAll('.project')];
-    const noResults = document.getElementById('noResults');
-    search.addEventListener('input', () => {
-      const q = search.value.trim().toLowerCase();
-      let shown = 0;
-      cards.forEach(card => {
-        const match = card.dataset.search.includes(q) || card.innerText.toLowerCase().includes(q);
-        card.style.display = match ? 'flex' : 'none';
-        if (match) shown++;
-      });
-      noResults.style.display = shown ? 'none' : 'block';
-    });
-  </script>
-</body>
-</html>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="mark">M</span><span>MASTER AIRDROP</span></a>
+<nav class="links"><a href="#opportunities">Opportunities</a><a href="#method">Our Method</a><a href="#about">About</a></nav>
+<a class="navcta" href="https://t.me/MasterAirdropLab" target="_blank" rel="noopener">JOIN COMMUNITY ↗</a>
+</div></header>
+<main id="home">
+<div class="wrap hero"><div class="hero-grid">
+<div>
+<div class="eyebrow"><i class="pulse"></i> INDEPENDENT WEB3 DISCOVERY</div>
+<h1>Web3 opportunities.<br><span>Engineered for discovery.</span></h1>
+<p class="lead">Navigate the evolving crypto ecosystem with clear campaign insights, practical participation guides and a community focused on early-stage opportunities.</p>
+<div class="hero-actions"><a class="btn" href="#opportunities">EXPLORE OPPORTUNITIES <span>↗</span></a><a class="btn secondary" href="https://x.com/MasterDropLab" target="_blank" rel="noopener">FOLLOW ON X</a></div>
+<div class="micro">RESEARCH-LED · COMMUNITY-DRIVEN · BUILT FOR WEB3</div>
+</div>
+<div class="visual" aria-hidden="true"><div class="orbit"><i class="node n1"></i><i class="node n2"></i><i class="node n3"></i></div><div class="core"><b>MA</b></div><div class="float-card fc1"><strong>WEB3 / RADAR</strong><small>Tracking emerging ecosystems</small></div><div class="float-card fc2"><strong>DISCOVER · LEARN · PARTICIPATE</strong><small>One community. Shared ambition.</small></div></div>
+</div></div>
+<div class="ticker"><div class="ticker-track"><span>AIRDROP INTELLIGENCE</span><span>EARLY ACCESS</span><span>WEB3 ECOSYSTEMS</span><span>COMMUNITY RESEARCH</span><span>CAMPAIGN GUIDES</span><span>AIRDROP INTELLIGENCE</span><span>EARLY ACCESS</span><span>WEB3 ECOSYSTEMS</span><span>COMMUNITY RESEARCH</span><span>CAMPAIGN GUIDES</span></div></div>
+<section id="opportunities"><div class="wrap">
+<div class="section-top reveal"><div><div class="kicker">01 / CURRENT RADAR</div><h2>Featured opportunities</h2></div><p>Explore selected campaigns and project ecosystems. Always review official requirements before participating.</p></div>
+<div class="cards">
+<article class="card reveal"><div class="card-head"><div class="symbol">S</div><span class="tag">Featured</span></div><h3>Syqora</h3><p>Explore the Syqora campaign and review its available participation tasks.</p><a href="https://airdrop.syqora.app/register?ref=xIhW-PBb3NCU" target="_blank" rel="noopener">VIEW CAMPAIGN ↗</a></article>
+<article class="card reveal"><div class="card-head"><div class="symbol">SW</div><span class="tag">Campaign</span></div><h3>Sweep Finance</h3><p>Discover the Sweep Finance campaign through ChainGPT Pad.</p><a href="https://pad.chaingpt.org?ref=F7BD6BD0" target="_blank" rel="noopener">VIEW CAMPAIGN ↗</a></article>
+<article class="card reveal"><div class="card-head"><div class="symbol">+</div><span class="tag">More soon</span></div><h3>More opportunities</h3><p>New projects and campaign guides will be added as they are reviewed.</p><a href="https://t.me/MasterAirdropLab" target="_blank" rel="noopener">FOLLOW UPDATES ↗</a></article>
+</div>
+</div></section>
+<section id="method"><div class="wrap"><div class="feature reveal">
+<div><div class="kicker">02 / OUR METHOD</div><h2>Clarity before participation.</h2><p>We aim to make the fast-moving world of airdrops easier to navigate. Start with the project, understand the tasks, then decide whether participation makes sense for you.</p><a class="btn" href="https://t.me/MasterAirdropLab" target="_blank" rel="noopener">GET THE GUIDES ↗</a></div>
+<div class="steps"><div class="step"><div class="num">STEP 01</div><b>Discover</b><p>Find projects and campaign announcements.</p></div><div class="step"><div class="num">STEP 02</div><b>Understand</b><p>Review requirements, risks and official links.</p></div><div class="step"><div class="num">STEP 03</div><b>Participate</b><p>Follow the project's own instructions carefully.</p></div><div class="step"><div class="num">STEP 04</div><b>Stay updated</b><p>Track announcements through our community.</p></div></div>
+</div></div></section>
+<section id="about"><div class="wrap"><div class="section-top reveal"><div><div class="kicker">03 / ABOUT MASTER AIRDROP</div><h2>A community with a shared goal.</h2></div><p>Independent discovery and accessible education for people exploring crypto, airdrops and Web3.</p></div>
+<div class="stats reveal"><div class="stat"><strong>Web3</strong><span>Focused ecosystem</span></div><div class="stat"><strong>Global</strong><span>Open community</span></div><div class="stat"><strong>Research</strong><span>Before participation</span></div></div>
+</div></section>
+<section><div class="wrap"><div class="community reveal"><div class="kicker">JOIN THE NETWORK</div><h2>Stay ahead of the next opportunity.</h2><p>Get campaign updates, practical guides and community discussions from MASTER AIRDROP.</p><a class="btn" href="https://t.me/MasterAirdropLab" target="_blank" rel="noopener">JOIN TELEGRAM ↗</a></div></div></section>
+</main>
+<footer><div class="wrap"><div class="foot"><div>© 2026 MASTER AIRDROP. ALL RIGHTS RESERVED.</div><div class="footlinks"><a href="https://t.me/MasterAirdropLab">TELEGRAM</a><a href="https://t.me/MasterAirdropChat">COMMUNITY</a><a href="https://x.com/MasterDropLab">X / TWITTER</a></div></div><div class="disclaimer">Disclaimer: MASTER AIRDROP shares informational content only and is not a financial adviser. Airdrop eligibility, rewards, token distribution and token value are not guaranteed. Always verify links and announcements through official project channels. Never share your wallet recovery phrase or private keys.</div></div></footer>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body></html>
